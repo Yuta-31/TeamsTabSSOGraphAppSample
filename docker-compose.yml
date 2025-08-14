@@ -1,0 +1,19 @@
+services:
+  app:
+    image: node:22-alpine
+    working_dir: /app
+    ports:
+      - "3333:3333"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: sh -c "npm ci && npm run build && npm start"
+  server:
+    image: node:22-alpine
+    working_dir: /server
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/server
+      - /server/node_modules
+    command: sh -c "npm ci && npm run start:server"
